@@ -1,0 +1,34 @@
+# Finding description: one file per finding. The generator fills finding_template.cpp.tmpl from it.
+# Each field says who fills it. The LLM may only fill fields marked "llm".
+
+finding_id: B                                   # code
+model: tla_models/core_4.20.3_session/PAFTPSessionNaive.tla   # code
+phase: Handshake                                # code, from report.json (state before the step)
+event: ReceivePacket                            # code, from report.json (pendingEvent)
+
+spec_ref: "Core 4.20.3.3 (PAFTP session establishment)"         # human
+property: "No data received before the PAFTP handshake completes may reach the session."  # human
+
+reach: ReachHandshake                           # code: phase -> REACH helper
+
+inject:                                         # code picks the action from `event`
+  action: ReceivePacket
+  args: { sn: 1, payload: 0xEE }                # llm: concrete values
+
+probe:                                          # human-approved follow-up steps
+  - { action: ReceiveHandshakeRequest }
+  - { action: ReceivePacketWithAck, args: { ack: 0, sn: 0, payload: 0xAA } }   # llm: values
+  - { action: ReceivePacket, args: { sn: 1, payload: 0xBB } }                 # llm: values
+
+behaviours:                                     # human; checked in order, first match wins
+  - name: "queues the early packet and delivers it as session data"
+    matches: "o.Delivered(inject.payload)"
+    breaks_property: true
+  - name: "closes the connection"
+    matches: "o.closeCount > 0"
+    breaks_property: false
+  - name: "drops the early packet; session continues normally"
+    matches: "o.Delivered(probe[1].payload) && o.Delivered(probe[2].payload)"
+    breaks_property: false
+
+approved_by_human: false                        # must be true before the test is built and run

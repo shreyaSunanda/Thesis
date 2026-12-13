@@ -1,0 +1,27 @@
+# Finding description. Each field says who fills it. The LLM may only fill fields marked "llm".
+
+finding_id: HandshakeInEstablished              # code
+model: tla_models/core_4.20.3_session/PAFTPSessionNaive.tla   # code
+phase: Established                              # code, from report.json
+event: ReceiveHandshakeResponse                 # code, from report.json
+
+spec_ref: "Core 4.20.3 (PAFTP session establishment) -- CHECK exact subsection and pages"   # human
+property: "A handshake message injected into an established session must not restart or change that session."  # human
+
+reach: ReachEstablished                         # code
+
+inject:                                         # code; device is the Publisher, so the SDK-side event is
+  action: DeliverHandshakeRequest               # the capabilities request arriving (CHECK role mapping)
+  args: {}
+
+probe:                                          # human-approved
+  - { action: ReceivePacketWithAck, args: { ack: 0, sn: 0, payload: 0xAA } }   # llm: values
+
+behaviours:                                     # human; first match wins
+  - { name: "answers with a new handshake response (session restarted)", matches: "o.sentAtInject > 0", breaks_property: true }
+  - { name: "closes the connection (attacker can end the session; review)", matches: "o.closedAtInject > 0 || o.closeCount > 0", breaks_property: false }
+  - { name: "session breaks: Commissioner's next packet is not delivered", matches: "!o.Delivered(probe[0].payload)", breaks_property: true }
+  - { name: "rejects the message with an error; session continues", matches: "o.injectResult != CHIP_NO_ERROR && o.Delivered(probe[0].payload)", breaks_property: false }
+  - { name: "ignores the message; session continues", matches: "o.Delivered(probe[0].payload)", breaks_property: false }
+
+approved_by_human: false

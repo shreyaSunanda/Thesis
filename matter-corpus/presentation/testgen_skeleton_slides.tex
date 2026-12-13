@@ -1,0 +1,429 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ---------- Fonts and packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% ---------- Colours ----------
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{rule}{HTML}{D1D5DB}
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{codefill}{HTML}{EEF0F2}
+\definecolor{humanc}{HTML}{B45309}
+\definecolor{bad}{HTML}{B91C1C}
+\definecolor{good}{HTML}{15803D}
+
+% ---------- Minimal theme ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.4cm}%
+  \usebeamerfont{frametitle}\insertframetitle\par
+  \vspace{0.12cm}%
+  {\color{rule}\rule{\textwidth}{0.6pt}}%
+  \vspace{-0.1cm}%
+}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hspace{0.6cm}{\color{muted}\scriptsize From TLC findings to SDK tests}%
+  \hfill{\color{muted}\scriptsize\insertframenumber}\hspace{0.6cm}}%
+  \vspace{0.3cm}%
+}
+\setbeamertemplate{itemize item}{\color{accent}\rule[0.25em]{0.3em}{0.3em}}
+\setbeamertemplate{itemize subitem}{\color{muted}--}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setlength{\leftmargini}{1.1em}
+\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+
+% ---------- Helpers ----------
+\newcommand{\colhead}[1]{{\color{accent}\bfseries #1}\par\vspace{0.12cm}}
+\newcommand{\hint}[1]{{\color{muted}\small #1}}
+\newcommand{\dang}{{\color{bad}\bfseries dangerous}}
+\newcommand{\safe}{{\color{good}\bfseries safe}}
+\newcommand{\tool}[1]{{\ttfamily\small #1}}
+
+% Pipeline node styles: LLM step, fixed code step, human step
+\tikzset{
+  pbox/.style={draw, rounded corners=3pt, align=center, font=\scriptsize,
+               text width=2.45cm, minimum height=1.0cm, inner sep=3pt},
+  llm/.style={pbox, draw=accent, line width=0.9pt},
+  code/.style={pbox, draw=muted, fill=codefill},
+  human/.style={pbox, draw=humanc, dashed, line width=0.9pt},
+  move/.style={draw=accent, line width=0.9pt, rounded corners=3pt, align=center,
+               text width=2.7cm, minimum height=1.05cm, inner sep=3pt},
+  flow/.style={-{Stealth[length=4pt]}, draw=muted, line width=0.6pt},
+}
+\newcommand{\steplegend}{%
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \node[draw=accent, line width=0.9pt, rounded corners=1.5pt, minimum width=0.35cm, minimum height=0.22cm] {};
+  \end{tikzpicture}\,{\scriptsize LLM}\quad
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \node[draw=muted, fill=codefill, rounded corners=1.5pt, minimum width=0.35cm, minimum height=0.22cm] {};
+  \end{tikzpicture}\,{\scriptsize program / tool}\quad
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \node[draw=humanc, dashed, line width=0.9pt, rounded corners=1.5pt, minimum width=0.35cm, minimum height=0.22cm] {};
+  \end{tikzpicture}\,{\scriptsize human}%
+}
+
+\title{From TLC Findings to SDK Tests}
+\subtitle{A fixed test skeleton, filled in per finding (idea from SpecLens)}
+\author{Debashmita}
+\institute{Department of CSE, BUET}
+\date{December 2026}
+
+\begin{document}
+
+% =====================================================================
+% 1. Title
+% =====================================================================
+\begin{frame}[plain]
+  \vspace{1.4cm}
+  {\color{ink}\LARGE\bfseries \inserttitle\par}
+  \vspace{0.25cm}
+  {\color{muted}\large \insertsubtitle\par}
+  \vspace{0.3cm}
+  {\color{rule}\rule{0.55\textwidth}{0.6pt}\par}
+  \vspace{0.3cm}
+  {\normalsize \insertauthor\par}
+  {\color{muted}\small \insertinstitute\quad\textperiodcentered\quad \insertdate\par}
+  \vspace{0.9cm}
+  {\color{muted}\small Case study: PAFTP session model (Core 4.20.3), Matter SDK \tool{src/wifipaf}}
+\end{frame}
+
+% =====================================================================
+% 2. Starting point
+% =====================================================================
+\begin{frame}{Starting point: every gap needed its own hand-written test}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \colhead{What TLC gives us}
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item TLA+ model of the PAFTP session
+        \item TLC: \textbf{20 gaps}
+        \item Every gap has one form:\\
+              \emph{event X in phase Y, no rule in the spec}
+        \item Example, Finding B:\\
+              data packet during the \emph{Handshake}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \colhead{Manual check, per gap}
+      \begin{enumerate}\setlength{\itemsep}{0.35em}
+        \item Read the spec
+        \item Read the SDK: how to drive it
+        \item Work out PAFTP packet bytes
+        \item Write the test: \textbf{150 lines of C++}
+        \item Build, run, judge the result
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.55cm}
+  {\color{rule}\rule{\textwidth}{0.4pt}}\par\vspace{0.2cm}
+  \textbf{Problem:} 20 gaps here, hundreds across the spec \textbullet\ no LLM writing whole tests\par
+  \vspace{0.1cm}
+  \hint{Goal: test many gaps on the real SDK, with the human in charge of the judgement.}
+\end{frame}
+
+% =====================================================================
+% 3. The SpecLens idea
+% =====================================================================
+\begin{frame}{The idea: one test shape, four moves}
+  \centering
+  \begin{tikzpicture}[node distance=0.75cm]
+    \node[move] (r) {\textbf{1. REACH}\\[1pt]\scriptsize go to phase Y};
+    \node[move, right=of r] (i) {\textbf{2. INJECT}\\[1pt]\scriptsize do event X once};
+    \node[move, right=of i] (p) {\textbf{3. PROBE}\\[1pt]\scriptsize normal traffic after};
+    \node[move, right=of p] (c) {\textbf{4. CLASSIFY}\\[1pt]\scriptsize which outcome?};
+    \draw[flow] (r) -- (i); \draw[flow] (i) -- (p); \draw[flow] (p) -- (c);
+    \node[below=0.12cm of r, font=\scriptsize, text=muted, text width=2.7cm, align=center] {Handshake phase};
+    \node[below=0.12cm of i, font=\scriptsize, text=muted, text width=2.7cm, align=center] {attacker packet 0xEE};
+    \node[below=0.12cm of p, font=\scriptsize, text=muted, text width=2.7cm, align=center] {real handshake,\\ 0xAA, 0xBB};
+    \node[below=0.12cm of c, font=\scriptsize, text=muted, text width=2.7cm, align=center] {did 0xEE get in?};
+  \end{tikzpicture}
+  \par\vspace{0.1cm}
+  {\scriptsize\color{muted} grey line: Finding B}
+
+  \vspace{0.35cm}
+  \raggedright
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \colhead{Outcomes listed beforehand}
+      \begin{itemize}\setlength{\itemsep}{0.2em}
+        \item delivers the early packet: \dang
+        \item closes the connection: \safe
+        \item ignores the packet: \safe
+        \item none matched: \textbf{human looks}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \colhead{Why it fits every gap}
+      \begin{itemize}\setlength{\itemsep}{0.2em}
+        \item every gap = event X in phase Y
+        \item same 4 moves, different details
+        \item program checks, human judges
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% 4. The harness
+% =====================================================================
+\begin{frame}{The harness: a toolbox written once, used by every finding}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \colhead{Tools for the moves}
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item \textbf{REACH}: one tool per TLA+ phase\\
+              \hint{\tool{ReachHandshake}, \tool{ReachEstablished}}
+        \item \textbf{INJECT / PROBE}: one tool per TLA+ event\\
+              \hint{\tool{ReceivePacket}, \tool{ReceiveAck}, \tool{AppCloseSession}, \ldots}
+        \item \textbf{CLASSIFY}: picks the outcome, prints verdict
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \colhead{Recorder: watches the SDK}
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item pretends to be the network layer
+        \item records: \textbf{delivered}, \textbf{sent}, \textbf{closed}, \textbf{state}
+        \item snapshot right after INJECT
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5cm}
+  {\color{rule}\rule{\textwidth}{0.4pt}}\par\vspace{0.2cm}
+  \begin{itemize}\setlength{\itemsep}{0.25em}
+    \item \textbf{Origin:} the generic part of the hand-written Finding B test
+    \item \textbf{Coverage:} model has a fixed list \textbullet\ 2/2 phases, 12/13 events have a tool \textbullet\ 3 run so far
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 5. The finding form (YAML)
+% =====================================================================
+\begin{frame}{The finding form (YAML): one short form per finding}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \colhead{Who fills which field}
+      \small
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}l l@{}}
+        \toprule
+        \textbf{Field} & \textbf{Filled by} \\
+        \midrule
+        phase, event, tools, spec section & program \\
+        security property & {\color{humanc}\bfseries me} \\
+        possible outcomes, dangerous or safe & {\color{humanc}\bfseries me} \\
+        probe steps & {\color{humanc}\bfseries me} \\
+        numbers (sn, payload bytes) & {\color{accent}\bfseries LLM} \\
+        \texttt{approved\_by\_human} & {\color{humanc}\bfseries me} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \colhead{Why a form}
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item readable: no C++
+        \item LLM fenced to number fields
+        \item \textbf{human checkpoint}: no run before approval
+        \item record: who decided what
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5cm}
+  {\color{rule}\rule{\textwidth}{0.4pt}}\par\vspace{0.2cm}
+  \textbf{Per finding:} 150 lines of C++ \(\rightarrow\) a $\sim$30-line form, $\sim$5--10 lines mine\par
+  \vspace{0.1cm}
+  \hint{Spec section: looked up from the model's source comments and the corpus.}
+\end{frame}
+
+% =====================================================================
+% 6. The template
+% =====================================================================
+\begin{frame}{The template: a test with blanks, filled by a program}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \colhead{Fixed shape}
+      \begin{tikzpicture}
+        \node[draw=muted, fill=codefill, rounded corners=3pt, inner sep=7pt,
+              align=left, font=\ttfamily\footnotesize, text width=6.2cm] {%
+          Finding \{\{ID\}\}: \{\{EVENT\}\} in \{\{PHASE\}\}\\[3pt]
+          REACH:\ \ \ \ \ \{\{REACH\}\}\\
+          INJECT:\ \ \ \ \{\{INJECT\}\}\\
+          \ \ \ \ \ \ \ \ \ \ \ snapshot\\
+          PROBE:\ \ \ \ \ \{\{PROBE\}\}\\
+          CLASSIFY:\ \ \{\{BEHAVIOURS\}\}\\
+          \ \ \ \ \ \ \ \ \ \ \ print verdict};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \colhead{Key points}
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item each \tool{\{\{blank\}\}} = one line of the form
+        \item same structure in every test
+        \item nothing changes outside the blanks
+        \item filled by plain copy-paste: \textbf{no LLM}
+        \item same form \(\rightarrow\) same test
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.55cm}
+  {\color{rule}\rule{\textwidth}{0.4pt}}\par\vspace{0.2cm}
+  \textbf{Harness} = tools \textbullet\ \textbf{form} = answers \textbullet\ \textbf{template} = order of moves
+\end{frame}
+
+% =====================================================================
+% 7. The generator
+% =====================================================================
+\begin{frame}{The generator: ready}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \colhead{What it does, per form}
+      \begin{enumerate}\setlength{\itemsep}{0.35em}
+        \item checks the form
+        \item skips it unless \textbf{approved by me}
+        \item fills the template: copy-paste, \textbf{no LLM}
+        \item installs the test in the SDK, builds, runs
+        \item collects all verdicts in \tool{results.json}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \colhead{Refuses a form when}
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item (phase, event) not in the TLC report
+        \item wrong tool for that phase or event
+        \item LLM values missing or out of range
+        \item an outcome uses anything but\\ the recorded facts
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5cm}
+  {\color{rule}\rule{\textwidth}{0.4pt}}\par\vspace{0.2cm}
+  \textbf{Status:} written and tested (22 unit tests) \textbullet\ same form \(\rightarrow\) same test\par
+  \vspace{0.1cm}
+  \hint{Not built yet: the LLM step that fills the number fields.}
+\end{frame}
+
+% =====================================================================
+% 8. What a test outputs
+% =====================================================================
+\begin{frame}{What a generated test outputs: Finding B}
+  \begin{tikzpicture}
+    \node[draw=muted, fill=codefill, rounded corners=3pt, inner sep=6pt,
+          align=left, font=\ttfamily\scriptsize, text width=14.2cm] {%
+      [TRIAGE] finding=B behaviour="queues the early packet and delivers it as session data"\\
+      \ \ \ \ \ \ \ \ \ property={\color{bad}\bfseries VIOLATED}\\[2pt]
+      [EVIDENCE] finding=B inject=Success stateAtInject=0 sentAtInject=0\\
+      \ \ \ \ \ \ \ \ \ \ \ final: state=3 delivered=2 sent=1 closed=0 probeErrors=0};
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \colhead{Verdict line}
+      \begin{itemize}\setlength{\itemsep}{0.25em}
+        \item \textbf{behaviour}: which listed outcome happened
+        \item {\color{bad}\bfseries VIOLATED}: a dangerous outcome
+        \item {\color{good}\bfseries HOLDS}: a safe outcome
+        \item \textbf{NEEDS\_HUMAN}: none matched
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \colhead{Evidence line, Finding B}
+      \begin{itemize}\setlength{\itemsep}{0.25em}
+        \item \tool{inject=Success}: attack accepted silently
+        \item \tool{closed=0}: connection never closed
+        \item \tool{state=3}: session came up
+        \item \tool{delivered=2}: 0xEE + 0xAA, \textbf{0xBB lost}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.3cm}
+  \hint{Test passes = a predicted outcome happened \textbullet\ test fails = NEEDS\_HUMAN}
+\end{frame}
+
+% =====================================================================
+% 9. Check against ground truth
+% =====================================================================
+\begin{frame}{Check against our ground truth: Finding B}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.42\textwidth}
+      \colhead{Ground truth: manual triage}
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item hand-written test, 150 lines
+        \item attacker's 0xEE delivered\\ as session data
+        \item real sn=1 (0xBB) dropped: \textbf{DoS}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \colhead{Generated tests: forms only}
+      \small
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}l l l@{}}
+        \toprule
+        \textbf{Form} & \textbf{Property} & \textbf{Verdict} \\
+        \midrule
+        B & no injection & {\color{bad}\bfseries VIOLATED} \\
+        B\_RealPacketLost & no lost real data & {\color{bad}\bfseries VIOLATED} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.6cm}
+  {\color{rule}\rule{\textwidth}{0.4pt}}\par\vspace{0.2cm}
+  \begin{itemize}\setlength{\itemsep}{0.25em}
+    \item \textbf{Same result as manual triage}: no new test code, only forms
+    \item \textbf{One gap, two properties}: injection and availability
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 10. Whole flow
+% =====================================================================
+\begin{frame}{The whole flow: who does what}
+  \centering
+  \begin{tikzpicture}[node distance=0.55cm and 0.7cm]
+    \node[code] (tlc) {TLC report\\ \textit{event X, phase Y}};
+    \node[code, right=of tlc] (start) {start the form\\ phase, event, tools};
+    \node[human, right=of start] (judge) {property,\\ outcomes, probe};
+    \node[llm, right=of judge] (vals) {numbers only\\ sn, payloads};
+    \node[human, below=0.75cm of vals] (ok) {check and\\ \textbf{approve}};
+    \node[code, left=of ok] (fill) {fill template\\ (copy-paste)};
+    \node[code, left=of fill] (run) {build and run\\ on real SDK};
+    \node[code, left=of run] (verdict) {VIOLATED / HOLDS /\\ NEEDS\_HUMAN};
+    \draw[flow] (tlc) -- (start);
+    \draw[flow] (start) -- (judge);
+    \draw[flow] (judge) -- (vals);
+    \draw[flow] (vals) -- (ok);
+    \draw[flow] (ok) -- (fill);
+    \draw[flow] (fill) -- (run);
+    \draw[flow] (run) -- (verdict);
+  \end{tikzpicture}
+  \par\vspace{0.2cm}
+  \steplegend
+
+  \vspace{0.45cm}
+  \raggedright
+  {\color{rule}\rule{\textwidth}{0.4pt}}\par\vspace{0.2cm}
+  \begin{itemize}\setlength{\itemsep}{0.25em}
+    \item \textbf{LLM fills values} \textbullet\ \textbf{human judges} \textbullet\ \textbf{real SDK decides}
+    \item \textbf{Ready:} harness, form, template, generator
+    \item \textbf{Next:} LLM fills values \textbullet\ validate remaining tools \textbullet\ review and approve the forms
+  \end{itemize}
+\end{frame}
+
+\end{document}

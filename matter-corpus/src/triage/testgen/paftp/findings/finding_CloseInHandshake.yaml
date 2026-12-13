@@ -1,0 +1,27 @@
+# Finding description. Each field says who fills it. The LLM may only fill fields marked "llm".
+
+finding_id: CloseInHandshake                    # code
+model: tla_models/core_4.20.3_session/PAFTPSessionNaive.tla   # code
+phase: Handshake                                # code, from report.json
+event: AppCloseSession                          # code, from report.json
+
+spec_ref: "Core 4.20.3 (PAFTP session establishment) -- CHECK exact subsection and pages"   # human
+property: "Once the application has closed the session, no PAFTP session may be established on it afterwards."  # human
+
+reach: ReachHandshake                           # code
+
+inject:                                         # code; real platform path: publish cancelled/terminated
+  action: AppCloseSession                       # -> RmPafSession() (ConnectivityManagerImpl_WiFiPafWpaSupplicant.cpp)
+  args: {}
+
+probe:                                          # human-approved
+  - { action: ReceiveHandshakeRequest }
+  - { action: ReceivePacketWithAck, args: { ack: 0, sn: 0, payload: 0xAA } }   # llm: values
+
+behaviours:                                     # human; first match wins
+  - { name: "session still comes up after the close and passes data", matches: "o.Delivered(probe[1].payload)", breaks_property: true }
+  - { name: "handshake still completes after the close (no data yet)", matches: "o.state == kState_Connected", breaks_property: true }
+  - { name: "endpoint is closed", matches: "o.closeCount > 0 || o.state == kState_Closed", breaks_property: false }
+  - { name: "handshake ignored, but the endpoint stays open (resource left behind; review)", matches: "o.state == kState_Ready", breaks_property: false }
+
+approved_by_human: false

@@ -1,0 +1,1843 @@
+{
+  "model": "/mnt/projects/Thesis Code/Thesis/matter-corpus/tla_models/core_4.20.3_session/PAFTPSessionNaive.tla",
+  "cfg": "/mnt/projects/Thesis Code/Thesis/matter-corpus/tla_models/core_4.20.3_session/PAFTPSessionNaive.cfg",
+  "budget": {
+    "max_states": 1000000,
+    "timeout_seconds": 600
+  },
+  "sany": {
+    "ok": true,
+    "output": null
+  },
+  "full_check": {
+    "status": "violations",
+    "distinct_states": 3598,
+    "violating_states": 619,
+    "errors": [],
+    "elapsed_seconds": 1.62
+  },
+  "decomposition": null,
+  "findings": [
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"AckTimeout\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"AckTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"AckTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"AckTimeout\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"AckTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"AckTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"AppCloseSession\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"AppCloseSession\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"AppCloseSession\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"HandshakeTimeout\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"HandshakeTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"HandshakeTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"ReceiveAck\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveAck\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveAck\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"ReceiveBeginSegment\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveBeginSegment\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveBeginSegment\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"ReceiveEndSegment\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveEndSegment\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveEndSegment\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"ReceiveHandshakeResponse\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"ReceiveMidSegment\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveMidSegment\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveMidSegment\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"ReceiveMidSegment\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveMidSegment\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveMidSegment\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"ReceivePacket\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceivePacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceivePacketAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "2"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceivePacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "2"
+          }
+        },
+        {
+          "action": "ReceivePacketAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "1"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceivePacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "1"
+          }
+        },
+        {
+          "action": "ReceivePacketAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "0"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceivePacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "0"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceivePacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "0"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"ReceivePacket\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceivePacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceivePacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"SDUComplete\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SDUComplete\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SDUComplete\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"SDUComplete\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SDUComplete\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SDUComplete\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"SendAckTimeout\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendAckTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendAckTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"SendAckTimeout\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendAckTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendAckTimeout\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"SendPacket\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendPacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "SendPacketAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "1",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "TRUE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendPacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "1",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "TRUE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "SendPacketAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "2",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "TRUE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendPacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "2",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "TRUE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "SendPacketAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "3",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "TRUE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendPacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "3",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "TRUE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendPacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "3",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "TRUE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"SendPacket\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendPacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendPacket\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"SendSDU\"",
+        "phase": "\"Established\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"ReceiveHandshakeResponse\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveHandshakeResponseAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendSDU\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "SendSDUAction",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "TRUE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendSDU\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "TRUE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "SendSDUAction",
+          "state": {
+            "queueLen": "1",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "TRUE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "1",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendSDU\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "TRUE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "SendSDUAction",
+          "state": {
+            "queueLen": "2",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "TRUE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "2",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendSDU\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Established\"",
+            "outstanding": "0",
+            "sduInProgress": "TRUE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "2",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendSDU\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "TRUE",
+            "handshakeTimerRunning": "FALSE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "NeverUndefined",
+      "action": "UndefinedTransition",
+      "pre_state": {
+        "pendingEvent": "\"SendSDU\"",
+        "phase": "\"Handshake\""
+      },
+      "status": "confirmed",
+      "found_in": [
+        "full model"
+      ],
+      "trace": [
+        {
+          "action": "Init",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"None\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "ReceiveEvent",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendSDU\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Handshake\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        },
+        {
+          "action": "UndefinedTransition",
+          "state": {
+            "queueLen": "0",
+            "pendingAck": "FALSE",
+            "sendAckTimerRunning": "FALSE",
+            "pendingEvent": "\"SendSDU\"",
+            "reassemblyInProgress": "FALSE",
+            "phase": "\"Undefined\"",
+            "outstanding": "0",
+            "sduInProgress": "FALSE",
+            "handshakeTimerRunning": "TRUE",
+            "ackTimerRunning": "FALSE",
+            "freeSlots": "3"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "full model fit within the budget; no decomposition needed"
+  ],
+  "outcome": "checked_full",
+  "elapsed_seconds": 2.3
+}

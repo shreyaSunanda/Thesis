@@ -1,0 +1,47 @@
+/*
+ * Finding test generated from finding_template.cpp.tmpl.
+ *
+ * Who fills each slot:
+ *   {{FINDING_ID}}, {{PHASE}}, {{EVENT}}  -> code, from the TLC trace (report.json)
+ *   {{SPEC_REF}}, {{PROPERTY}}             -> human (rubric / security property list)
+ *   {{REACH}}                              -> code: ReachHandshake() or ReachEstablished()
+ *   {{INJECT}}                             -> code picks the action; LLM fills concrete values
+ *   {{PROBE}}                              -> human-approved follow-up actions, each as Probe(Action(...)); may be empty
+ *   {{BEHAVIOURS}}                         -> human: possible behaviours + which break the property
+ *
+ * The LLM may only fill concrete values (sequence numbers, payload bytes, lengths).
+ * It must not change REACH, the choice of action, PROBE or BEHAVIOURS.
+ */
+#include "PafTestHarness.h"
+
+namespace chip {
+namespace WiFiPAF {
+namespace testgen {
+namespace {
+
+// Finding {{FINDING_ID}}: TLA+ event {{EVENT}} arrives in phase {{PHASE}}; the spec has no rule for it.
+// Spec: {{SPEC_REF}}
+// Security property: {{PROPERTY}}
+TEST_F(PafFindingTest, Finding_{{FINDING_ID}})
+{
+    // REACH
+    {{REACH}}
+
+    // INJECT
+    const CHIP_ERROR injected = {{INJECT}};
+    MarkInjected();
+
+    // PROBE
+    {{PROBE}}
+
+    // CLASSIFY
+    static const Behaviour kBehaviours[] = {
+        {{BEHAVIOURS}}
+    };
+    Classify("{{FINDING_ID}}", Observe(injected), kBehaviours);
+}
+
+} // namespace
+} // namespace testgen
+} // namespace WiFiPAF
+} // namespace chip

@@ -1,0 +1,38 @@
+# Finding description. Each field says who fills it. The LLM may only fill fields marked "llm".
+# Same TLC gap as finding_B.yaml, judged against a second property: availability (DoS)
+# instead of injection.
+
+finding_id: B_RealPacketLost                    # code (+ suffix for the second property)
+model: tla_models/core_4.20.3_session/PAFTPSessionNaive.tla   # code
+phase: Handshake                                # code, from report.json
+event: ReceivePacket                            # code, from report.json
+
+spec_ref: "Core 4.20.3.3 (PAFTP session establishment); 4.20.3.6 (sequence numbers)"   # human
+property: "Data sent before the handshake must not cause the real Commissioner's messages to be lost."  # human
+
+reach: ReachHandshake                           # code
+
+inject:                                         # code picks the action from `event`
+  action: ReceivePacket
+  args: { sn: 1, payload: 0xEE }                # llm: values
+
+probe:                                          # human
+  - { action: ReceiveHandshakeRequest }
+  - { action: ReceivePacketWithAck, args: { ack: 0, sn: 0, payload: 0xAA } }   # llm: values
+  - { action: ReceivePacket, args: { sn: 1, payload: 0xBB } }                 # llm: values
+
+behaviours:                                     # human; first match wins
+  - name: "real Commissioner packet with the reused sequence number is lost"
+    matches: "o.Delivered(probe[1].payload) && !o.Delivered(probe[2].payload)"
+    breaks_property: true
+  - name: "no real Commissioner packet arrives"
+    matches: "!o.Delivered(probe[1].payload) && !o.Delivered(probe[2].payload)"
+    breaks_property: true
+  - name: "connection closed (Commissioner must retry; review)"
+    matches: "o.closeCount > 0"
+    breaks_property: false
+  - name: "all real Commissioner packets delivered"
+    matches: "o.Delivered(probe[1].payload) && o.Delivered(probe[2].payload)"
+    breaks_property: false
+
+approved_by_human: false                        # must be true before the test is built and run

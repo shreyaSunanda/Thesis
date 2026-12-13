@@ -32,7 +32,7 @@ rather than this reconstruction — the constants matter more than the shape
 for cross-run reproducibility.
 """
 import re
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
 
 MIN_WORD_COUNT = 50
@@ -86,6 +86,8 @@ _KEYWORD_WEIGHTS: Dict[str, float] = {
 }
 _COMPILED_WEIGHTS = [(re.compile(pat, re.IGNORECASE), w) for pat, w in _KEYWORD_WEIGHTS.items()]
 
+_TABLE_PLACEHOLDER_LINE = re.compile(r'^\[TABLE \S+\]$', re.MULTILINE)
+
 
 @dataclass
 class RankedCandidate:
@@ -125,6 +127,7 @@ def rank_candidates(
     sections: List[Dict[str, Any]],
     min_word_count: int = MIN_WORD_COUNT,
     threshold: float = CANDIDATE_SCORE_THRESHOLD,
+    table_text: Optional[Dict[str, str]] = None,
 ) -> List[RankedCandidate]:
     """
     Scores every section and returns those meeting `threshold`, sorted by
@@ -135,11 +138,22 @@ def rank_candidates(
     meaningful; sections missing it simply score a 0 bonus rather than
     erroring, so this still runs safely on a corpus that hasn't been through
     the dependency-graph step yet.
+
+    `table_text` maps section id -> the cell text of that section's tables
+    (see parsing.table_linker.table_text_by_section). A section's full_text
+    only holds a "[TABLE ...]" line per table, so this text is added to it
+    before scoring — table words count toward the section's score and word
+    count, as they did when table cells were still part of full_text.
     """
     candidates: List[RankedCandidate] = []
+    table_text = table_text or {}
 
     for sec in sections:
-        text = sec.get("full_text", "")
+        # "[TABLE <id>]" placeholder lines are not spec text; their words
+        # would only dilute the keyword density.
+        text = _TABLE_PLACEHOLDER_LINE.sub("", sec.get("full_text", ""))
+        if sec.get("id") in table_text:
+            text = text + "\n" + table_text[sec["id"]]
         word_count = _word_count(text)
         if word_count < min_word_count:
             continue

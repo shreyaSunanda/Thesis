@@ -25,8 +25,9 @@ class DependencyGraph:
     def build(self, sections: List[Dict[str, Any]]) -> "DependencyGraph":
         """
         Populates the graph from a list of section dicts (as produced by
-        SectionSplitter + CrossRefExtractor). Only resolved, in-corpus
-        references become edges — unresolved refs (external specs, e.g.
+        SectionSplitter + CrossRefExtractor). A resolved table reference
+        becomes an edge to the section containing that table. Only resolved,
+        in-corpus references become edges — unresolved refs (external specs, e.g.
         Thread) and self-references are skipped.
         """
         known_ids = {s["id"] for s in sections}
@@ -35,6 +36,9 @@ class DependencyGraph:
             sec_id = sec["id"]
             for ref in sec.get("cross_refs", []):
                 resolved = ref.get("resolved")
+                if ref.get("type") == "table":
+                    # "see Table 4" depends on the section that contains Table 4.
+                    resolved = ref.get("table_section") if resolved else None
                 if not resolved or resolved not in known_ids:
                     continue
                 if resolved == sec_id:

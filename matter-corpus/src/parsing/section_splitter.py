@@ -274,6 +274,15 @@ class SectionSplitter:
         if self._is_skip_line(text):
             return None
 
+        # Every real heading in the Matter 1.6 Core spec is bold (all ~2,470,
+        # from 18pt chapter titles down to 9pt "5.2.2.1.1. Rationale"). The
+        # non-bold lines that matched the heading patterns were all hex dumps
+        # and test vectors in the 11pt code font -- "00000040  7d  |}|" on PDF
+        # p1321 became a fake section core_00000040 that swallowed 3,389 words
+        # of Appendix F.5. Only applied when formatting is known (font_size > 0).
+        if font_size > 0 and not is_bold:
+            return None
+
         # 1. Appendix top-level heading: "Appendix A: Title" — distinct grammar,
         #    checked first since it won't match the numeric/appendix-subsection patterns.
         appendix_top_match = self.appendix_top_pattern.match(text)

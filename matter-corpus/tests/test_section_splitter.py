@@ -321,3 +321,32 @@ def test_header_filtering_and_heuristics():
     assert "Wait for the blue LED to blink." in full_text
     assert "Matter Core Specification" not in full_text
     assert "123" not in full_text
+
+
+def test_non_bold_hex_dump_line_is_not_a_header():
+    """
+    Regression test for a bug found on the full Matter 1.6 Core spec: hex dumps
+    and test vectors are printed in an 11pt plain code font, and lines like
+    "00000040  7d  |}|" matched the numeric heading pattern (single number,
+    font >= 11pt). Appendix F.5 (PDF p1319, printed p. 1315) lost 3,389 words to
+    a fake section core_00000040, and 15 more fake sections (core_28 x3,
+    core_10, core_17, ...) appeared. Every real heading in the spec is bold.
+    """
+    splitter = SectionSplitter(doc_name="core", min_header_font_size=11.0)
+    sample_lines = [
+        {"text": "F.5. Fabric Table Vendor ID Verification Procedure", "page_num": 1319, "font_size": 13.0, "is_bold": True},
+        {"text": "--> vid_verification_statement (len 85 bytes):", "page_num": 1321, "font_size": 11.0, "is_bold": False},
+        {"text": "00000030  d7 db 31 8a d7 54 82 9c  d5 ca 1d 9c f5 3b eb 2c |..1..T.......;.,|", "page_num": 1321, "font_size": 11.0, "is_bold": False},
+        {"text": "00000040  7d                                               |}|", "page_num": 1321, "font_size": 11.0, "is_bold": False},
+        {"text": "10 37 83 64 1a e2 5e 3f 23 fd 26 18", "page_num": 1321, "font_size": 11.0, "is_bold": False},
+        {"text": "VID Verification Statement := statement_version || signature", "page_num": 1321, "font_size": 11.0, "is_bold": False},
+        # A real (bold) heading after the dump still starts a new section.
+        {"text": "F.6. Next Procedure", "page_num": 1334, "font_size": 13.0, "is_bold": True},
+    ]
+
+    sections = splitter.split_sections(sample_lines)
+
+    assert [s["id"] for s in sections] == ["core_F.5", "core_F.6"]
+    assert "00000040  7d" in sections[0]["full_text"]
+    assert "VID Verification Statement" in sections[0]["full_text"]
+    assert sections[0]["page_end"] == 1321

@@ -150,9 +150,15 @@ class CrossRefExtractor:
     Extracts cross-references (Sections, Tables, § symbols) and unmatched 'see' phrases
     from section text, resolving references to known IDs when possible.
     """
-    def __init__(self, doc_name: str, known_section_ids: Optional[Set[str]] = None):
+    def __init__(self, doc_name: str, known_section_ids: Optional[Set[str]] = None,
+                 table_sections: Optional[Dict[str, str]] = None):
         self.doc_name = doc_name
         self.known_section_ids = known_section_ids or set()
+        # table id -> id of the section containing the table (from
+        # parsing.table_linker). A "Table N" reference resolves only if
+        # "<doc>_table_N" is a real table; the ref then also records
+        # "table_section", which the dependency graph links to.
+        self.table_sections = table_sections or {}
         
         # Section pattern (case-insensitive): Group 1 = section number, Group 2 = optional quoted title
         self.section_pattern = re.compile(
@@ -171,6 +177,10 @@ class CrossRefExtractor:
             r'§\s*(\d+(?:\.\d+)*)\b'
         )
         
+        # A caption line "Table 4. Node Identifier Allocations" names its own
+        # table; it is not a reference to it.
+        self.table_caption_pattern = re.compile(r'^Table\s+\d+\.\s', re.MULTILINE)
+
         # 'see' pattern to catch everything starting with "see"
         self.see_pattern = re.compile(
             r'\bsee\s+([^,.;\n\(\)]+)',
@@ -210,21 +220,26 @@ class CrossRefExtractor:
             })
 
         # 2. Table pattern
+        caption_starts = {m.start() for m in self.table_caption_pattern.finditer(text)}
         for match in self.table_pattern.finditer(text):
             matched_spans.append(match.span())
+            if match.start() in caption_starts:
+                continue
             raw_match_text = match.group(0)
             table_num = match.group(1)
             title = match.group(2) if match.group(2) else None
             
             # Table ID namespace
-            resolved = f"{self.doc_name}_table_{table_num}"
+            candidate_id = f"{self.doc_name}_table_{table_num}"
+            resolved = candidate_id if candidate_id in self.table_sections else None
             
             cross_refs.append({
                 "type": "table",
                 "raw": raw_match_text,
                 "number": table_num,
                 "title": title,
-                "resolved": resolved
+                "resolved": resolved,
+                "table_section": self.table_sections.get(candidate_id),
             })
 
         # 3. § symbol pattern
@@ -268,18 +283,28 @@ class CrossRefExtractor:
             "unmatched_see_refs": unmatched_see_references
         }
 
-    def resolve_corpus_references(self, sections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def resolve_corpus_references(self, sections: List[Dict[str, Any]],
+                                  table_text: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
         """
         Takes a list of sections, extracts references, updates the known section IDs,
         and re-resolves them dynamically.
+
+        `table_text` maps section id -> the cell text of that section's tables
+        (parsing.table_linker.table_text_by_section): a section's full_text
+        only holds a "[TABLE ...]" line per table, so references written
+        inside table cells ("see Section 4.18.2") are found there.
         """
         # Step 1: Gather all section IDs in the corpus
         all_ids = {s["id"] for s in sections}
         self.known_section_ids.update(all_ids)
+        table_text = table_text or {}
         
         # Step 2: Extract and resolve references for each section
         for sec in sections:
-            ext = self.extract_from_text(sec["full_text"])
+            text = sec["full_text"]
+            if sec["id"] in table_text:
+                text = text + "\n" + table_text[sec["id"]]
+            ext = self.extract_from_text(text)
             sec["cross_refs"] = ext["cross_refs"]
             sec["unmatched_see_refs"] = ext["unmatched_see_refs"]
             

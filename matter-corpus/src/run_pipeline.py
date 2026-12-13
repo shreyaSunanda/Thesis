@@ -40,7 +40,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from src.generation.behaviour import extract_behaviour
-from src.generation.context import build_context, load_sections, save_context
+from src.generation.context import build_context, load_sections, load_tables, save_context
 from src.generation.llm import LLMClient, LLMError, OpenRouterClient
 from src.generation.tla_generation import generate_cfg, generate_tla, module_name_for
 from src.tla.sany_ast import SanyError, load_model
@@ -53,7 +53,8 @@ GENERATED_DIR = REPO / "tla_models" / "generated"
 
 def run_section(section_id: str, sections: dict, client: Optional[LLMClient], *,
                 second_hop: Optional[List[str]] = None, out_root: Path = GENERATED_DIR,
-                regenerate: bool = False, verify_kwargs: Optional[dict] = None) -> dict:
+                regenerate: bool = False, verify_kwargs: Optional[dict] = None,
+                tables: Optional[dict] = None) -> dict:
     out = out_root / section_id
     out.mkdir(parents=True, exist_ok=True)
     prov_path = out / "provenance.json"
@@ -70,9 +71,10 @@ def run_section(section_id: str, sections: dict, client: Optional[LLMClient], *,
                "decomposed": False, "error": None}
 
     # [context]
-    bundle = build_context(sections, section_id, second_hop)
+    bundle = build_context(sections, section_id, second_hop, tables=tables)
     ctx_path = save_context(bundle, out)
     stamp("context", sections=bundle["context_section_ids"],
+          tables=[t for s in bundle["sections"] for t in s["tables"]],
           words=len(ctx_path.read_text(encoding="utf-8").split()))
     title = bundle["target_title"]
     module = module_name_for(title)
@@ -184,6 +186,7 @@ def main(argv=None):
             from src.build_corpus import build_corpus
             build_corpus(a.pdf, a.doc_name, str(corpus), content_start_page=a.content_start_page)
         sections = load_sections(corpus / "sections.json")
+        tables = load_tables(corpus / "tables.json")
         targets = list(a.sections)
         if a.top:
             ranked = json.loads((corpus / "ranked_candidates.json").read_text(encoding="utf-8"))
@@ -201,7 +204,8 @@ def main(argv=None):
         for sid in targets:
             try:
                 results.append(run_section(sid, sections, client, second_hop=a.second_hop,
-                                           regenerate=a.regenerate, verify_kwargs=vk))
+                                           regenerate=a.regenerate, verify_kwargs=vk,
+                                           tables=tables))
             except Exception as e:      # one bad section must not stop the batch
                 results.append({"section": sid, "module": None, "outcome": "pipeline_error",
                                 "findings": None, "decomposed": False, "error": str(e)})

@@ -2,11 +2,11 @@
   {
     "id": "core_11.10.7.2",
     "title": "ArmFailSafe Command",
-    "word_count": 1238,
+    "word_count": 1240,
     "raw_score": 338.5,
-    "density_score": 27.34,
+    "density_score": 27.3,
     "dependency_bonus": 7.5,
-    "final_score": 159.31
+    "final_score": 159.28
   },
   {
     "id": "core_4.20.3.8",
@@ -38,7 +38,7 @@
   {
     "id": "core_4.14.2.3",
     "title": "Protocol Details",
-    "word_count": 3769,
+    "word_count": 3773,
     "raw_score": 195.0,
     "density_score": 5.17,
     "dependency_bonus": 0.0,
@@ -56,11 +56,11 @@
   {
     "id": "core_11.20.6.5",
     "title": "Commands",
-    "word_count": 2665,
+    "word_count": 2676,
     "raw_score": 137.5,
-    "density_score": 5.16,
+    "density_score": 5.14,
     "dependency_bonus": 0.0,
-    "final_score": 58.1
+    "final_score": 58.08
   },
   {
     "id": "core_7.11",
@@ -74,11 +74,11 @@
   {
     "id": "core_4.12.2.1",
     "title": "Retransmissions",
-    "word_count": 693,
+    "word_count": 718,
     "raw_score": 111.0,
-    "density_score": 16.02,
+    "density_score": 15.46,
     "dependency_bonus": 0.0,
-    "final_score": 54.01
+    "final_score": 53.68
   },
   {
     "id": "core_4.12.5.1",
@@ -108,15 +108,6 @@
     "final_score": 48.36
   },
   {
-    "id": "core_11.19.8.1",
-    "title": "OpenCommissioningWindow Command",
-    "word_count": 759,
-    "raw_score": 97.5,
-    "density_score": 12.85,
-    "dependency_bonus": 1.5,
-    "final_score": 48.21
-  },
-  {
     "id": "core_4.12.5.2",
     "title": "Reliable Message Processing of Incoming Messages",
     "word_count": 422,
@@ -135,6 +126,24 @@
     "final_score": 47.51
   },
   {
+    "id": "core_4.3.1.11",
+    "title": "TXT key for pairing hint (PH)",
+    "word_count": 2422,
+    "raw_score": 104.5,
+    "density_score": 4.31,
+    "dependency_bonus": 2.5,
+    "final_score": 46.89
+  },
+  {
+    "id": "core_11.19.8.1",
+    "title": "OpenCommissioningWindow Command",
+    "word_count": 764,
+    "raw_score": 94.5,
+    "density_score": 12.37,
+    "dependency_bonus": 1.5,
+    "final_score": 46.72
+  },
+  {
     "id": "core_4.19.4.7",
     "title": "Receive Windows",
     "word_count": 556,
@@ -146,11 +155,11 @@
   {
     "id": "core_11.18.6.8",
     "title": "AddNOC Command",
-    "word_count": 1343,
+    "word_count": 1349,
     "raw_score": 98.5,
-    "density_score": 7.33,
+    "density_score": 7.3,
     "dependency_bonus": 1.5,
-    "final_score": 45.3
+    "final_score": 45.28
   },
   {
     "id": "core_7.15.6.4",
@@ -162,22 +171,13 @@
     "final_score": 45.13
   },
   {
-    "id": "core_4.3.1.11",
-    "title": "TXT key for pairing hint (PH)",
-    "word_count": 2455,
-    "raw_score": 104.5,
-    "density_score": 4.26,
-    "dependency_bonus": 0.5,
-    "final_score": 44.85
-  },
-  {
     "id": "core_11.27.7.1",
     "title": "JoinGroup Command",
-    "word_count": 1104,
+    "word_count": 1111,
     "raw_score": 94.5,
-    "density_score": 8.56,
+    "density_score": 8.51,
     "dependency_bonus": 0.0,
-    "final_score": 42.94
+    "final_score": 42.9
   },
   {
     "id": "core_11.10.7.6",
@@ -218,56 +218,38 @@
   {
     "id": "core_11.9.7.8",
     "title": "ConnectNetwork Command",
-    "word_count": 830,
+    "word_count": 832,
     "raw_score": 75.5,
-    "density_score": 9.1,
+    "density_score": 9.07,
     "dependency_bonus": 0.5,
-    "final_score": 36.16
+    "final_score": 36.14
   },
   {
     "id": "core_11.2.7.1",
     "title": "KeySetWrite Command",
-    "word_count": 639,
+    "word_count": 640,
     "raw_score": 69.5,
-    "density_score": 10.88,
+    "density_score": 10.86,
     "dependency_bonus": 0.5,
-    "final_score": 34.83
+    "final_score": 34.82
   },
   {
     "id": "core_4.14.1.2",
     "title": "Protocol Details",
-    "word_count": 1572,
+    "word_count": 1577,
     "raw_score": 79.0,
-    "density_score": 5.03,
+    "density_score": 5.01,
     "dependency_bonus": 0.0,
-    "final_score": 34.62
-  },
-  {
-    "id": "core_11.19.8.2",
-    "title": "OpenBasicCommissioningWindow Command",
-    "word_count": 309,
-    "raw_score": 56.5,
-    "density_score": 18.28,
-    "dependency_bonus": 1.0,
-    "final_score": 34.57
+    "final_score": 34.61
   },
   {
     "id": "core_11.25.6.3",
     "title": "AddICAC Command",
-    "word_count": 345,
+    "word_count": 346,
     "raw_score": 58.0,
-    "density_score": 16.81,
+    "density_score": 16.76,
     "dependency_bonus": 1.0,
-    "final_score": 34.29
-  },
-  {
-    "id": "core_9.14.6.2",
-    "title": "InstantActionWithTransition Command",
-    "word_count": 148,
-    "raw_score": 42.5,
-    "density_score": 28.72,
-    "dependency_bonus": 0.0,
-    "final_score": 34.23
+    "final_score": 34.26
   },
   {
     "id": "core_12.2.5",
@@ -279,6 +261,15 @@
     "final_score": 33.91
   },
   {
+    "id": "core_9.14.6.2",
+    "title": "InstantActionWithTransition Command",
+    "word_count": 151,
+    "raw_score": 42.5,
+    "density_score": 28.15,
+    "dependency_bonus": 0.0,
+    "final_score": 33.89
+  },
+  {
     "id": "core_4.19.4.3",
     "title": "Session Establishment",
     "word_count": 694,
@@ -288,31 +279,31 @@
     "final_score": 33.81
   },
   {
-    "id": "core_11.20.7.7",
-    "title": "Events",
-    "word_count": 544,
-    "raw_score": 66.0,
-    "density_score": 12.13,
-    "dependency_bonus": 0.0,
-    "final_score": 33.68
-  },
-  {
     "id": "core_11.18.6.9",
     "title": "UpdateNOC Command",
-    "word_count": 508,
+    "word_count": 510,
     "raw_score": 64.0,
-    "density_score": 12.6,
+    "density_score": 12.55,
     "dependency_bonus": 0.5,
-    "final_score": 33.66
+    "final_score": 33.63
+  },
+  {
+    "id": "core_11.20.7.7",
+    "title": "Events",
+    "word_count": 552,
+    "raw_score": 66.0,
+    "density_score": 11.96,
+    "dependency_bonus": 0.0,
+    "final_score": 33.57
   },
   {
     "id": "core_11.18.6.13",
     "title": "AddTrustedRootCertificate Command",
-    "word_count": 270,
+    "word_count": 271,
     "raw_score": 50.5,
-    "density_score": 18.7,
+    "density_score": 18.63,
     "dependency_bonus": 1.5,
-    "final_score": 32.92
+    "final_score": 32.88
   },
   {
     "id": "core_9.15.1.6",
@@ -324,22 +315,31 @@
     "final_score": 32.82
   },
   {
+    "id": "core_11.19.8.2",
+    "title": "OpenBasicCommissioningWindow Command",
+    "word_count": 309,
+    "raw_score": 53.5,
+    "density_score": 17.31,
+    "dependency_bonus": 1.0,
+    "final_score": 32.79
+  },
+  {
     "id": "core_11.24.7.11",
     "title": "RefreshNode Command",
-    "word_count": 900,
+    "word_count": 901,
     "raw_score": 69.0,
-    "density_score": 7.67,
+    "density_score": 7.66,
     "dependency_bonus": 0.5,
-    "final_score": 32.7
+    "final_score": 32.69
   },
   {
     "id": "core_11.18.6.5",
     "title": "CSRRequest Command",
-    "word_count": 302,
+    "word_count": 305,
     "raw_score": 52.0,
-    "density_score": 17.22,
+    "density_score": 17.05,
     "dependency_bonus": 1.0,
-    "final_score": 32.13
+    "final_score": 32.03
   },
   {
     "id": "core_11.25.6.1",
@@ -353,11 +353,11 @@
   {
     "id": "core_9.16.5.1",
     "title": "UserActiveModeTriggerBitmap Type",
-    "word_count": 287,
+    "word_count": 302,
     "raw_score": 51.0,
-    "density_score": 17.77,
+    "density_score": 16.89,
     "dependency_bonus": 0.0,
-    "final_score": 31.06
+    "final_score": 30.53
   },
   {
     "id": "core_8.8.2",
@@ -371,11 +371,11 @@
   {
     "id": "core_9.14.7.2",
     "title": "ActionFailed Event",
-    "word_count": 287,
+    "word_count": 291,
     "raw_score": 49.5,
-    "density_score": 17.25,
+    "density_score": 17.01,
     "dependency_bonus": 0.0,
-    "final_score": 30.15
+    "final_score": 30.01
   },
   {
     "id": "core_5.5.1",
@@ -389,11 +389,11 @@
   {
     "id": "core_9.16.7.1",
     "title": "RegisterClient Command",
-    "word_count": 644,
+    "word_count": 651,
     "raw_score": 60.0,
-    "density_score": 9.32,
+    "density_score": 9.22,
     "dependency_bonus": 0.0,
-    "final_score": 29.59
+    "final_score": 29.53
   },
   {
     "id": "core_11.19.8.3",
@@ -407,11 +407,11 @@
   {
     "id": "core_8.10.1",
     "title": "Status Code Table",
-    "word_count": 804,
+    "word_count": 780,
     "raw_score": 61.5,
-    "density_score": 7.65,
+    "density_score": 7.88,
     "dependency_bonus": 0.0,
-    "final_score": 29.19
+    "final_score": 29.33
   },
   {
     "id": "core_11.20.3.2",
@@ -434,20 +434,20 @@
   {
     "id": "core_11.20.7.4",
     "title": "Data Types",
-    "word_count": 964,
+    "word_count": 974,
     "raw_score": 61.0,
-    "density_score": 6.33,
+    "density_score": 6.26,
     "dependency_bonus": 0.0,
-    "final_score": 28.2
+    "final_score": 28.16
   },
   {
     "id": "core_9.13.6.1",
     "title": "KeepActive Command",
-    "word_count": 456,
+    "word_count": 459,
     "raw_score": 52.5,
-    "density_score": 11.51,
+    "density_score": 11.44,
     "dependency_bonus": 0.0,
-    "final_score": 27.91
+    "final_score": 27.86
   },
   {
     "id": "core_4.19.4.11",
@@ -461,7 +461,7 @@
   {
     "id": "core_9.10.9.3",
     "title": "FabricRestrictionReviewUpdate Event",
-    "word_count": 1561,
+    "word_count": 1560,
     "raw_score": 63.0,
     "density_score": 4.04,
     "dependency_bonus": 0.0,
@@ -470,11 +470,11 @@
   {
     "id": "core_9.16.7.3",
     "title": "UnregisterClient Command",
-    "word_count": 598,
+    "word_count": 601,
     "raw_score": 55.0,
-    "density_score": 9.2,
+    "density_score": 9.15,
     "dependency_bonus": 0.0,
-    "final_score": 27.52
+    "final_score": 27.49
   },
   {
     "id": "core_5.9.3",
@@ -524,11 +524,11 @@
   {
     "id": "core_11.12.7.1",
     "title": "TestEventTrigger Command",
-    "word_count": 415,
+    "word_count": 418,
     "raw_score": 48.0,
-    "density_score": 11.57,
+    "density_score": 11.48,
     "dependency_bonus": 0.5,
-    "final_score": 26.64
+    "final_score": 26.59
   },
   {
     "id": "core_4.12.6.1",
@@ -560,11 +560,11 @@
   {
     "id": "core_11.11.5.1",
     "title": "RetrieveLogsRequest Command",
-    "word_count": 499,
+    "word_count": 501,
     "raw_score": 47.5,
-    "density_score": 9.52,
+    "density_score": 9.48,
     "dependency_bonus": 0.0,
-    "final_score": 24.71
+    "final_score": 24.69
   },
   {
     "id": "core_4.21.4.2",
@@ -578,11 +578,11 @@
   {
     "id": "core_11.9.7.1",
     "title": "ScanNetworks Command",
-    "word_count": 523,
+    "word_count": 525,
     "raw_score": 45.5,
-    "density_score": 8.7,
+    "density_score": 8.67,
     "dependency_bonus": 1.0,
-    "final_score": 24.42
+    "final_score": 24.4
   },
   {
     "id": "core_11.20.3.6",
@@ -614,11 +614,11 @@
   {
     "id": "core_11.18.6.14",
     "title": "SetVIDVerificationStatement Command",
-    "word_count": 471,
+    "word_count": 473,
     "raw_score": 44.0,
-    "density_score": 9.34,
+    "density_score": 9.3,
     "dependency_bonus": 0.0,
-    "final_score": 23.21
+    "final_score": 23.18
   },
   {
     "id": "core_4.18.2",
@@ -695,11 +695,11 @@
   {
     "id": "core_11.27.7.4",
     "title": "UpdateGroupKey Command",
-    "word_count": 413,
+    "word_count": 417,
     "raw_score": 40.5,
-    "density_score": 9.81,
+    "density_score": 9.71,
     "dependency_bonus": 0.0,
-    "final_score": 22.08
+    "final_score": 22.03
   },
   {
     "id": "core_4.19.4.5",
@@ -799,15 +799,6 @@
     "density_score": 2.75,
     "dependency_bonus": 1.0,
     "final_score": 20.25
-  },
-  {
-    "id": "core_9.14.6",
-    "title": "Commands",
-    "word_count": 414,
-    "raw_score": 37.0,
-    "density_score": 8.94,
-    "dependency_bonus": 0.0,
-    "final_score": 20.16
   },
   {
     "id": "core_4.21.4.3",

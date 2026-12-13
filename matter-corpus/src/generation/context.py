@@ -11,15 +11,39 @@ the doc prefix, e.g. "core_11.10.7.2").
 The rendered text keeps the notebook's exact layout ("SECTION 11.10.7.2:
 ...", bare section numbers) so prompts stay comparable with the notebook
 runs already reported in the progress log.
+
+Tables: a section's full_text holds one "[TABLE <id>]" line per table (the
+table's cells are not in the text). When tables.json is given, each such
+line is replaced by the table's markdown form (a label line with its id,
+caption and pages, then a | ... | grid), so the LLM sees the table where it
+stands in the spec.
 """
 import json
+import re
 from pathlib import Path
 from typing import Dict, List, Optional
+
+TABLE_LINE = re.compile(r'^\[TABLE (\S+)\]$', re.MULTILINE)
 
 
 def load_sections(path) -> Dict[str, dict]:
     with open(path, encoding="utf-8") as f:
         return {s["id"]: s for s in json.load(f)}
+
+
+def load_tables(path) -> Dict[str, dict]:
+    """tables.json -> {table id: record}; {} if the corpus has no tables.json."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {t["id"]: t for t in json.load(f)["tables"] if t.get("id")}
+
+
+def expand_tables(text: str, tables: Dict[str, dict]) -> str:
+    """Replaces each "[TABLE <id>]" line with that table's markdown (unknown ids are left as is)."""
+    return TABLE_LINE.sub(
+        lambda m: tables[m.group(1)]["markdown"] if m.group(1) in tables else m.group(0), text)
 
 
 def bare(section_id: str) -> str:
@@ -32,7 +56,8 @@ def qualify(number: str, doc_name: str) -> str:
 
 
 def build_context(sections: Dict[str, dict], target_id: str,
-                  second_hop: Optional[List[str]] = None) -> dict:
+                  second_hop: Optional[List[str]] = None,
+                  tables: Optional[Dict[str, dict]] = None) -> dict:
     if target_id not in sections:
         raise KeyError(f"section {target_id} not in corpus")
     target = sections[target_id]
@@ -63,7 +88,8 @@ def build_context(sections: Dict[str, dict], target_id: str,
                 "start_page": sections[i].get("page_start"),
                 "end_page": sections[i].get("page_end"),
                 "references": [bare(r) for r in sections[i].get("references", [])],
-                "text": sections[i].get("full_text", ""),
+                "tables": sections[i].get("tables", []),
+                "text": expand_tables(sections[i].get("full_text", ""), tables or {}),
             }
             for i in ids
         ],

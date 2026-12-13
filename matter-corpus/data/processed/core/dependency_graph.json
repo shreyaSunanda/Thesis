@@ -1,11 +1,4 @@
 {
-  "core_10": {
-    "references": [],
-    "referenced_by": [
-      "core_5.3.5.1.2",
-      "core_9.2.10"
-    ]
-  },
   "core_10.1": {
     "references": [
       "core_4.4"
@@ -380,6 +373,18 @@
       "core_5.5"
     ]
   },
+  "core_11.15.8.1": {
+    "references": [
+      "core_4.4"
+    ],
+    "referenced_by": []
+  },
+  "core_11.15.8.2": {
+    "references": [
+      "core_4.4"
+    ],
+    "referenced_by": []
+  },
   "core_11.17.11": {
     "references": [],
     "referenced_by": [
@@ -629,6 +634,7 @@
     "references": [
       "core_11.10.7.2",
       "core_11.2.7.1",
+      "core_2.5.2",
       "core_5.5"
     ],
     "referenced_by": [
@@ -876,8 +882,15 @@
       "core_4.4.3.4"
     ]
   },
+  "core_11.22.3.2": {
+    "references": [],
+    "referenced_by": [
+      "core_11.22.5.1"
+    ]
+  },
   "core_11.22.5.1": {
     "references": [
+      "core_11.22.3.2",
       "core_11.22.7"
     ],
     "referenced_by": []
@@ -1090,7 +1103,8 @@
   },
   "core_11.23.6.7": {
     "references": [
-      "core_5.1.3"
+      "core_5.1.3",
+      "core_5.1.3.1"
     ],
     "referenced_by": [
       "core_5.7.5.1"
@@ -1446,6 +1460,12 @@
       "core_5.5"
     ]
   },
+  "core_11.9.7.9": {
+    "references": [
+      "core_4.4"
+    ],
+    "referenced_by": []
+  },
   "core_11.9.8": {
     "references": [
       "core_5.5"
@@ -1476,7 +1496,14 @@
   },
   "core_12.2.2": {
     "references": [
-      "core_11.24"
+      "core_11.24",
+      "core_2.5.5"
+    ],
+    "referenced_by": []
+  },
+  "core_12.2.3": {
+    "references": [
+      "core_6.5.6.1"
     ],
     "referenced_by": []
   },
@@ -1736,7 +1763,9 @@
   "core_2.5.2": {
     "references": [],
     "referenced_by": [
-      "core_5.4.2.4.2"
+      "core_11.18.6.8",
+      "core_5.4.2.4.2",
+      "core_7.21.2.1"
     ]
   },
   "core_2.5.3": {
@@ -1758,7 +1787,9 @@
       "core_4.3.2"
     ],
     "referenced_by": [
-      "core_11.20.3.1"
+      "core_11.20.3.1",
+      "core_12.2.2",
+      "core_6.5.6.3"
     ]
   },
   "core_2.5.5.4": {
@@ -2020,6 +2051,8 @@
   "core_4.11.1": {
     "references": [],
     "referenced_by": [
+      "core_4.14.1.2",
+      "core_4.14.2.3",
       "core_4.4.3.4"
     ]
   },
@@ -2075,6 +2108,7 @@
   },
   "core_4.12.3": {
     "references": [
+      "core_4.12.8",
       "core_4.3.1"
     ],
     "referenced_by": []
@@ -2103,14 +2137,23 @@
     ],
     "referenced_by": []
   },
+  "core_4.12.8": {
+    "references": [],
+    "referenced_by": [
+      "core_4.12.3"
+    ]
+  },
   "core_4.13.1": {
     "references": [
       "core_11.1.5.1",
       "core_11.1.5.22",
       "core_11.1.5.23",
+      "core_4.3.4",
       "core_8.1.1"
     ],
-    "referenced_by": []
+    "referenced_by": [
+      "core_4.13.3.1"
+    ]
   },
   "core_4.13.2.4": {
     "references": [],
@@ -2128,6 +2171,7 @@
   "core_4.13.3.1": {
     "references": [
       "core_4.11.1.1",
+      "core_4.13.1",
       "core_4.6.1.1"
     ],
     "referenced_by": [
@@ -2154,6 +2198,7 @@
   },
   "core_4.14.1.2": {
     "references": [
+      "core_4.11.1",
       "core_4.13.2.4",
       "core_4.4",
       "core_4.6.1.1",
@@ -2172,6 +2217,7 @@
   },
   "core_4.14.2.3": {
     "references": [
+      "core_4.11.1",
       "core_4.13.2.4",
       "core_4.13.3.1",
       "core_4.4",
@@ -2306,6 +2352,13 @@
       "core_4.18.4"
     ]
   },
+  "core_4.19.2": {
+    "references": [],
+    "referenced_by": [
+      "core_4.19.4.5",
+      "core_4.20.2"
+    ]
+  },
   "core_4.19.2.2": {
     "references": [
       "core_4.19.4.8"
@@ -2346,7 +2399,9 @@
     "references": [
       "core_5.4.2.5.7"
     ],
-    "referenced_by": []
+    "referenced_by": [
+      "core_5.4.2.5.7"
+    ]
   },
   "core_4.19.4.3": {
     "references": [
@@ -2357,6 +2412,7 @@
   },
   "core_4.19.4.5": {
     "references": [
+      "core_4.19.2",
       "core_4.4.4"
     ],
     "referenced_by": []
@@ -2395,7 +2451,8 @@
   "core_4.19.6": {
     "references": [],
     "referenced_by": [
-      "core_4.19.4.1"
+      "core_4.19.4.1",
+      "core_5.4.2.5.6"
     ]
   },
   "core_4.2": {
@@ -2419,6 +2476,14 @@
     "references": [],
     "referenced_by": [
       "core_G"
+    ]
+  },
+  "core_4.20.2": {
+    "references": [
+      "core_4.19.2"
+    ],
+    "referenced_by": [
+      "core_4.20.3.5"
     ]
   },
   "core_4.20.2.2": {
@@ -2460,6 +2525,7 @@
   },
   "core_4.20.3.5": {
     "references": [
+      "core_4.20.2",
       "core_4.4.4"
     ],
     "referenced_by": []
@@ -2633,11 +2699,16 @@
       "core_11.23.6.16"
     ],
     "referenced_by": [
-      "core_5.3.5.2"
+      "core_4.3.1.12",
+      "core_5.3.5.2",
+      "core_5.7.1",
+      "core_5.7.2",
+      "core_5.7.3"
     ]
   },
   "core_4.3.1.12": {
     "references": [
+      "core_4.3.1.11",
       "core_6.2"
     ],
     "referenced_by": [
@@ -2769,6 +2840,7 @@
   "core_4.3.4": {
     "references": [],
     "referenced_by": [
+      "core_4.13.1",
       "core_4.3.1.4",
       "core_4.3.2.6",
       "core_4.3.3"
@@ -2778,6 +2850,9 @@
     "references": [],
     "referenced_by": [
       "core_10.1",
+      "core_11.15.8.1",
+      "core_11.15.8.2",
+      "core_11.9.7.9",
       "core_4.14.1.2",
       "core_4.14.2.3",
       "core_5.3.3",
@@ -2962,13 +3037,16 @@
       "core_3.6"
     ],
     "referenced_by": [
-      "core_4.4.1.3"
+      "core_4.4.1.3",
+      "core_4.8.2",
+      "core_4.8.3"
     ]
   },
   "core_4.8.2": {
     "references": [
       "core_3.6.1",
-      "core_4.6.6"
+      "core_4.6.6",
+      "core_4.8.1.1"
     ],
     "referenced_by": [
       "core_4.4.2.1",
@@ -2979,7 +3057,8 @@
   },
   "core_4.8.3": {
     "references": [
-      "core_3.6.2"
+      "core_3.6.2",
+      "core_4.8.1.1"
     ],
     "referenced_by": [
       "core_4.7.2",
@@ -3039,6 +3118,7 @@
   },
   "core_5.1.1.4": {
     "references": [
+      "core_5.1.3.1",
       "core_5.4"
     ],
     "referenced_by": []
@@ -3068,7 +3148,12 @@
       "core_5.1.7",
       "core_5.4.2.2"
     ],
-    "referenced_by": []
+    "referenced_by": [
+      "core_11.23.6.7",
+      "core_5.1.1.4",
+      "core_5.4.2.1",
+      "core_5.4.3"
+    ]
   },
   "core_5.1.4": {
     "references": [],
@@ -3239,7 +3324,6 @@
   },
   "core_5.3.5.1.2": {
     "references": [
-      "core_10",
       "core_5.3.7.4"
     ],
     "referenced_by": []
@@ -3312,7 +3396,9 @@
     ]
   },
   "core_5.4.2.1": {
-    "references": [],
+    "references": [
+      "core_5.1.3.1"
+    ],
     "referenced_by": [
       "core_5.4.3"
     ]
@@ -3401,7 +3487,9 @@
     "referenced_by": []
   },
   "core_5.4.2.5.3": {
-    "references": [],
+    "references": [
+      "core_5.4.2.5.6"
+    ],
     "referenced_by": [
       "core_5.4.2.3.2"
     ]
@@ -3409,6 +3497,7 @@
   "core_5.4.2.5.6": {
     "references": [
       "core_11.10.6.11",
+      "core_4.19.6",
       "core_5.4.2.3.3",
       "core_5.4.2.4.1",
       "core_5.4.2.4.2",
@@ -3416,10 +3505,13 @@
       "core_5.4.2.5.7",
       "core_5.4.2.9"
     ],
-    "referenced_by": []
+    "referenced_by": [
+      "core_5.4.2.5.3"
+    ]
   },
   "core_5.4.2.5.7": {
     "references": [
+      "core_4.19.4.2",
       "core_5.4.2.4.4"
     ],
     "referenced_by": [
@@ -3446,7 +3538,9 @@
       "core_5.4.2.3",
       "core_5.4.2.4.1"
     ],
-    "referenced_by": []
+    "referenced_by": [
+      "core_5.9.3"
+    ]
   },
   "core_5.4.2.7": {
     "references": [
@@ -3477,6 +3571,7 @@
   },
   "core_5.4.3": {
     "references": [
+      "core_5.1.3.1",
       "core_5.4.2.1",
       "core_5.5"
     ],
@@ -3651,6 +3746,7 @@
       "core_11.23.6.10",
       "core_11.23.6.11",
       "core_11.23.6.8",
+      "core_4.3.1.11",
       "core_5.7.5"
     ],
     "referenced_by": []
@@ -3662,6 +3758,7 @@
       "core_11.23.6.11",
       "core_11.23.6.16",
       "core_11.23.6.8",
+      "core_4.3.1.11",
       "core_5.4.2.2",
       "core_5.7.3"
     ],
@@ -3669,6 +3766,7 @@
   },
   "core_5.7.3": {
     "references": [
+      "core_4.3.1.11",
       "core_5.7.3.1"
     ],
     "referenced_by": [
@@ -3821,7 +3919,8 @@
   },
   "core_5.9.3": {
     "references": [
-      "core_4.3.2"
+      "core_4.3.2",
+      "core_5.4.2.6.3"
     ],
     "referenced_by": []
   },
@@ -4111,6 +4210,12 @@
       "core_6.1.1"
     ]
   },
+  "core_6.5.11.3": {
+    "references": [],
+    "referenced_by": [
+      "core_6.5.14"
+    ]
+  },
   "core_6.5.11.4": {
     "references": [
       "core_6.1.2"
@@ -4135,7 +4240,11 @@
   },
   "core_6.5.14": {
     "references": [
-      "core_6.5.6.3"
+      "core_6.5.11.3",
+      "core_6.5.5",
+      "core_6.5.6.3",
+      "core_6.5.8",
+      "core_6.5.9"
     ],
     "referenced_by": []
   },
@@ -4143,7 +4252,9 @@
     "references": [
       "core_3.5.3"
     ],
-    "referenced_by": []
+    "referenced_by": [
+      "core_6.5.14"
+    ]
   },
   "core_6.5.6": {
     "references": [
@@ -4156,12 +4267,14 @@
       "core_6.1.1"
     ],
     "referenced_by": [
+      "core_12.2.3",
       "core_6.5.6"
     ]
   },
   "core_6.5.6.3": {
     "references": [
       "core_2.5.1",
+      "core_2.5.5",
       "core_6.1.1"
     ],
     "referenced_by": [
@@ -4173,6 +4286,18 @@
       "core_6.1.1"
     ],
     "referenced_by": []
+  },
+  "core_6.5.8": {
+    "references": [],
+    "referenced_by": [
+      "core_6.5.14"
+    ]
+  },
+  "core_6.5.9": {
+    "references": [],
+    "referenced_by": [
+      "core_6.5.14"
+    ]
   },
   "core_6.6.2": {
     "references": [
@@ -4444,6 +4569,12 @@
     "referenced_by": [
       "core_7.19.2.55"
     ]
+  },
+  "core_7.21.2.1": {
+    "references": [
+      "core_2.5.2"
+    ],
+    "referenced_by": []
   },
   "core_7.3": {
     "references": [],
@@ -4860,12 +4991,6 @@
   "core_9.2.1": {
     "references": [
       "core_9.2.12"
-    ],
-    "referenced_by": []
-  },
-  "core_9.2.10": {
-    "references": [
-      "core_10"
     ],
     "referenced_by": []
   },

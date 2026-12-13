@@ -1,0 +1,477 @@
+\documentclass{beamer}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinestyle{code}{
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{gray!60},
+  backgroundcolor=\color{gray!6},
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  aboveskip=3pt,
+  belowskip=3pt,
+  breaklines=true,
+  breakatwhitespace=true,
+}
+\lstdefinestyle{cpp}{style=code, language=C++,
+  keywordstyle=\color{blue!60!black}, commentstyle=\color{green!40!black}}
+\lstdefinestyle{tla}{style=code,
+  morecomment=[l]{\\*}, commentstyle=\color{green!40!black}}
+\lstdefinestyle{out}{style=code, backgroundcolor=\color{white}}
+\lstdefinestyle{cppsmall}{style=cpp, basicstyle=\ttfamily\tiny}
+
+\newcommand{\spec}[1]{\textcolor{blue!50!black}{\small\itshape #1}}
+
+\title{Findings A and B:\\From TLC Counterexample to SDK Code}
+\subtitle{Progress Update}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\frame{\titlepage}
+
+% ------------------------------------------------------------
+\begin{frame}{What I Checked, and Against What}
+\begin{itemize}
+  \item For each finding: spec text $\rightarrow$ model $\rightarrow$
+        TLC trace $\rightarrow$ how the SDK actually handles it
+  \item \textbf{Spec:} Matter Specification R1.6 (CSA doc.\ 23-27349),
+        core chapter 4
+        \begin{itemize}
+          \item PAFTP (Wi-Fi PAF transport): \S4.20.3.x
+          \item BTP (Bluetooth transport): \S4.19.4.x
+        \end{itemize}
+  \item \textbf{SDK:} \texttt{connectedhomeip}, \texttt{master} at
+        commit \texttt{ca65b3af}
+        \begin{itemize}
+          \item BTP: \texttt{src/ble/}, \quad PAFTP: \texttt{src/wifipaf/}
+        \end{itemize}
+  \item \textbf{Models:} the existing ones, unchanged; TLC re-run on them
+        for these slides
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{How a Model Flags a Gap}
+Both models use the same pattern:
+\begin{itemize}
+  \item the environment may inject \emph{any} event at \emph{any} time
+  \item only the (state, event) pairs that the spec text describes get an action
+  \item everything else falls into a catch-all that moves to
+        \texttt{"Undefined"}
+\end{itemize}
+\begin{lstlisting}[style=tla]
+ReceiveEvent(e) == /\ pendingEvent = NullValue
+                   /\ pendingEvent' = e
+
+UndefinedTransition == /\ pendingEvent # NullValue
+                       /\ <no spec-defined action matches>
+                       /\ state' = "Undefined"
+
+NeverUndefined == state # "Undefined"     \* INVARIANT in the .cfg
+\end{lstlisting}
+A TLC violation of \texttt{NeverUndefined} = ``the spec text gives no
+next state here''. It is a \emph{lead}, not yet a conclusion.
+\end{frame}
+
+% ============================================================
+\section{Finding A}
+
+\begin{frame}{Finding A: Stale ``Timer Expired''}
+\begin{center}
+\Large Finding A\\[4pt]
+\normalsize ``timer expired'' event while the ack-received timer is not running\\[4pt]
+\small \S4.20.3.8 (PAFTP) and \S4.19.4.8 (BTP), Packet Acknowledgements
+\end{center}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{A --- What the Spec Says (\S4.20.3.8)}
+Acknowledgement-received timer:
+\begin{itemize}
+  \item \spec{``When a peer sends any PAFTP packet, it SHALL start this
+        timer if it is not already running.''}
+  \item \spec{``A peer SHALL restart its acknowledgement-received timer when a
+        valid acknowledgement is received for any but its most recently sent
+        unacknowledged packet.''}
+  \item \spec{``A peer SHALL stop its acknowledgement-received timer if it
+        receives an acknowledgement for its most recently sent unacknowledged
+        packet.''}
+  \item \spec{``If a peer's acknowledgement-received timer expires, or if a peer
+        receives an invalid acknowledgement, the peer SHALL close the PAFTP
+        session and report an error to the application.''}
+\end{itemize}
+Send-acknowledgement timer:
+\begin{itemize}
+  \item \spec{``If this timer expires and the peer has a pending
+        acknowledgement, the peer SHALL immediately send that
+        acknowledgement \ldots''}
+\end{itemize}
+\small \S4.19.4.8 (BTP) uses the same wording for all of the above.
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{A --- The Model (\texttt{PacketAcknowledgements.tla})}
+\begin{lstlisting}[style=tla]
+Events == {"SendPacket", "ReceiveAck", "AckTimeout",
+           "ReceivePacket", "SendAckTimeout"}
+
+Init == /\ state = "Open"  /\ outstanding = 0
+        /\ ackTimerRunning = FALSE  /\ ...
+
+AckTimeoutAction ==                 \* "If ... timer expires ... close"
+    /\ pendingEvent = "AckTimeout"
+    /\ state = "Open"
+    /\ ackTimerRunning              \* handled ONLY if running
+    /\ state' = "Closed" ...
+
+ReceiveEvent(e) ==                  \* any event, any time
+    /\ pendingEvent = NullValue  /\ pendingEvent' = e ...
+
+UndefinedTransition == ...
+    /\ ~ (pendingEvent = "AckTimeout" /\ ackTimerRunning)
+    /\ state' = "Undefined" ...
+\end{lstlisting}
+\small ``AckTimeout'' can be injected regardless of \texttt{ackTimerRunning};
+the action that handles it requires \texttt{ackTimerRunning}.
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{A --- TLC Output}
+\begin{lstlisting}[style=out]
+Error: Invariant NeverUndefined is violated.
+State 1: <Initial predicate>
+  state = "Open", outstanding = 0, ackTimerRunning = FALSE,
+  pendingEvent = "None", ...
+State 2: <ReceiveEvent line 178 ...>
+  state = "Open", ackTimerRunning = FALSE,
+  pendingEvent = "AckTimeout"
+State 3: <UndefinedTransition line 186 ...>
+  state = "Undefined", ackTimerRunning = FALSE,
+  pendingEvent = "AckTimeout"
+9 states generated, 9 distinct states found
+\end{lstlisting}
+\begin{itemize}
+  \item Same 3-state trace for the BTP copy (\texttt{core\_4.19.4.8})
+  \item In this trace the timer was \emph{never started}: an expiry is
+        delivered for a timer that is not running
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{A --- How the SDK Handles It}
+Stopping the timer cancels it \emph{and} clears a ``running'' flag:
+\begin{lstlisting}[style=cppsmall]
+// src/ble/BLEEndPoint.cpp:1406-1411
+void BLEEndPoint::StopAckReceivedTimer()
+{
+    // Cancel any existing ack-received timer.
+    mBle->mSystemLayer->CancelTimer(HandleAckReceivedTimeout, this);
+    mTimerStateFlags.Clear(TimerStateFlag::kAckReceivedTimerRunning);
+}
+\end{lstlisting}
+The expiry handler only acts if the flag is still set:
+\begin{lstlisting}[style=cppsmall]
+// src/ble/BLEEndPoint.cpp:1453-1465
+void BLEEndPoint::HandleAckReceivedTimeout(chip::System::Layer * systemLayer, void * appState)
+{
+    BLEEndPoint * ep = static_cast<BLEEndPoint *>(appState);
+    // Check for event-based timer race condition.
+    if (ep->mTimerStateFlags.Has(TimerStateFlag::kAckReceivedTimerRunning))
+    {
+        ...
+        ep->DoClose(kBleCloseFlag_AbortTransmission, BLE_ERROR_FRAGMENT_ACK_TIMED_OUT);
+    }
+}
+\end{lstlisting}
+\small PAFTP is identical: \texttt{src/wifipaf/WiFiPAFEndPoint.cpp:1266-1271}
+and \texttt{:1313-1325}.
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{A --- Why This Is Not an Underspecification}
+\textbf{From the spec side}
+\begin{itemize}
+  \item The spec defines the timer only through \emph{start}, \emph{restart},
+        \emph{stop}, \emph{expires}; a timer that is not running does not
+        expire, so ``expiry while not running'' is outside the spec's world
+  \item Where ``expires with nothing to do'' is possible, the spec says so
+        explicitly (send-ack timer: \spec{``expires and the peer has a pending
+        acknowledgement''})
+\end{itemize}
+\textbf{From the SDK side}
+\begin{itemize}
+  \item The flag check guards a real \emph{software} race (a callback already
+        queued when the timer is cancelled), below the level the spec describes
+  \item A late callback is ignored; a real expiry closes the session, as
+        \S4.20.3.8 / \S4.19.4.8 require
+\end{itemize}
+\textbf{Root cause:} timer expiry modelled as an externally injected event
+instead of an internal action enabled only while the timer runs.\\[3pt]
+\small Caveat: the sections read do not formally define the timer
+operations; the argument uses their ordinary meaning.
+\end{frame}
+
+% ============================================================
+\section{Finding B}
+
+\begin{frame}{Finding B: Packets Before the Handshake}
+\begin{center}
+\Large Finding B\\[4pt]
+\normalsize a data/ack packet arrives before the session handshake completes\\[4pt]
+\small \S4.20.3.1--.4, .6, .8, .11 (PAFTP) \quad and \quad \S4.19.4.3, .4 (BTP)
+\end{center}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{B --- What the Spec Says (PAFTP)}
+\textbf{\S4.20.3.3 Session Establishment} --- the only pre-session rules:
+\begin{itemize}
+  \item version mismatch: \spec{``the Commissionable Device SHALL close its
+        WFA-USD connection to the Commissioner''}
+  \item response timeout: \spec{``If this timer expires before the Commissioner
+        receives a handshake response \ldots\ the Commissioner SHALL close the
+        PAFTP session''}
+\end{itemize}
+\textbf{The rules that would catch a stray packet are scoped to a session:}
+\begin{itemize}
+  \item \S4.20.3.4: \spec{``Once a PAFTP session has been established, the
+        next-higher-layer application on both peers may use this WFA-USD
+        connection \ldots''}; \spec{``This section is defined entirely within the
+        scope of a single PAFTP session.''}
+  \item \S4.20.3.6: first sequence numbers are defined \spec{``after completion
+        of the PAFTP session handshake''}; a bad increment $\Rightarrow$
+        \spec{``close the PAFTP session''}
+  \item \S4.20.3.8: invalid ack $\Rightarrow$ \spec{``close the PAFTP session''}
+\end{itemize}
+\textbf{Figures 33/34 (\S4.20.3.11):} the pre-\emph{Connected} states only
+have ``response/request received'' and ``timed out'' transitions.\\[2pt]
+\small BTP: same structure (\S4.19.4.3, \S4.19.4.4, Figures 26/27).
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{B --- The Model (\texttt{decomposed/Handshake.tla})}
+\begin{lstlisting}[style=tla]
+Events == {"ReceiveHandshakeResponse", "HandshakeTimeout",
+           "SendPacket", "ReceiveAck", "AckTimeout", "ReceivePacket",
+           "SendAckTimeout", "SendSDU", "SDUComplete",
+           "ReceiveBeginSegment", "ReceiveMidSegment",
+           "ReceiveEndSegment", "AppCloseSession"}
+
+Init == /\ phase = "Handshake"  /\ handshakeTimerRunning = TRUE ...
+
+ReceiveHandshakeResponseAction ==        \* S4.20.3.3
+    /\ pendingEvent = "ReceiveHandshakeResponse" /\ phase = "Handshake" ...
+HandshakeTimeoutAction ==                \* S4.20.3.3
+    /\ pendingEvent = "HandshakeTimeout" /\ phase = "Handshake"
+    /\ handshakeTimerRunning ...
+
+UndefinedTransition ==
+    /\ pendingEvent # NullValue  /\ phase = "Handshake"
+    /\ pendingEvent # "ReceiveHandshakeResponse"
+    /\ ~ (pendingEvent = "HandshakeTimeout" /\ handshakeTimerRunning)
+    /\ phase' = "Undefined" ...
+\end{lstlisting}
+\small Only the Commissioner's side is modelled (Figure 33).
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{B --- TLC Output}
+\begin{lstlisting}[style=out]
+Error: Invariant NeverUndefined is violated.
+State 1: <Initial predicate>
+  pendingEvent = "None", phase = "Handshake", handshakeTimerRunning = TRUE
+State 2: <ReceiveEvent line 71 ...>
+  pendingEvent = "SendPacket", phase = "Handshake"
+State 3: <UndefinedTransition line 76 ...>
+  pendingEvent = "SendPacket", phase = "Undefined"
+\end{lstlisting}
+With \texttt{-continue}: 11 of the 13 event types reach \texttt{"Undefined"}
+from \texttt{phase = "Handshake"}:
+\begin{center}
+\scriptsize
+\begin{tabular}{p{2.6cm}p{7.4cm}}
+\toprule
+\textbf{Received from peer} & ReceivePacket, ReceiveAck, ReceiveBeginSegment,
+ReceiveMidSegment, ReceiveEndSegment \\
+\addlinespace
+\textbf{Local} & SendPacket, SendSDU, SDUComplete, AckTimeout,
+SendAckTimeout, AppCloseSession \\
+\bottomrule
+\end{tabular}
+\end{center}
+\small Finding B is about the first row. The first trace TLC prints
+(\texttt{SendPacket}) is a local event.
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{B --- SDK, Bluetooth: Early Packet $\Rightarrow$ Close}
+\begin{lstlisting}[style=cppsmall]
+// src/ble/BLEEndPoint.cpp:1141-1173  -- first packet is always treated as handshake
+if (!mConnStateFlags.Has(ConnectionStateFlag::kCapabilitiesMsgReceived))
+{   ... mConnStateFlags.Set(ConnectionStateFlag::kCapabilitiesMsgReceived);
+        err = HandleCapabilitiesResponseReceived(std::move(data));  // or ...Request...
+    ExitNow();
+}
+// src/ble/BLEEndPoint.cpp:1180-1186  -- later packets need a connected state
+if (!IsConnected(mState))
+{   ChipLogError(Ble, "ep rx'd packet in bad state");
+    err = CHIP_ERROR_INCORRECT_STATE;
+    ExitNow();
+}
+// src/ble/BLEEndPoint.cpp:1292-1296
+exit:
+    if (err != CHIP_NO_ERROR) { DoClose(closeFlags, err); }
+\end{lstlisting}
+\begin{lstlisting}[style=cppsmall]
+// src/ble/BleLayer.cpp:188-189  -- handshake decoder checks Control Flags / Opcode
+VerifyOrReturnError(CAPABILITIES_MSG_CHECK_BYTE_1 == chip::Encoding::Read8(p), BLE_ERROR_INVALID_MESSAGE); // 0x65
+VerifyOrReturnError(CAPABILITIES_MSG_CHECK_BYTE_2 == chip::Encoding::Read8(p), BLE_ERROR_INVALID_MESSAGE); // 0x6C
+\end{lstlisting}
+\small A data/ack packet fails the 0x65/0x6C check (first packet) or the
+\texttt{IsConnected} check (later) $\Rightarrow$ \texttt{DoClose}, endpoint freed.
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{B --- SDK, Wi-Fi PAF: a Reorder Queue in Front}
+\begin{lstlisting}[style=cppsmall]
+// src/wifipaf/WiFiPAFEndPoint.cpp:927-972  (abridged)
+CHIP_ERROR WiFiPAFEndPoint::Receive(PacketBufferHandle && data)
+{
+    SequenceNumber_t ExpRxNextSeqNum = mPafTP.GetRxNextSeqNum();
+    err = GetPktSn(reader, data->Start(), seqNum);
+    if (err != CHIP_NO_ERROR)                       // handshake packets (H bit)
+        return RxPacketProcess(std::move(data));
+    if ((ExpRxNextSeqNum == seqNum) && (ItemsInReorderQueue == 0))
+        return RxPacketProcess(std::move(data));
+    SequenceNumber_t offset = OffsetSeqNum(seqNum, ExpRxNextSeqNum);
+    if (offset >= PAFTP_REORDER_QUEUE_SIZE)          // 6
+        return CHIP_NO_ERROR;                        // dropped silently
+    if (ReorderQueue[offset].IsNull())
+    {   ReorderQueue[offset] = std::move(data);  ItemsInReorderQueue++; }
+    if (ReorderQueue[0].IsNull())
+        return CHIP_NO_ERROR;                        // kept, no error
+    ...
+\end{lstlisting}
+\begin{itemize}\small
+  \item No handshake/state check before the queue; expected sequence numbers
+        are already initialised (\texttt{WiFiPAFTP.cpp:95-106}: device 0,
+        Commissioner 1)
+  \item Queue is emptied only on close (\texttt{WiFiPAFEndPoint.cpp:204-212},
+        \texttt{:1373-1377}), not when the handshake completes
+  \item Gate 1 is copied from BLE (\texttt{:1014-1041}); there is no equivalent
+        of BLE's \texttt{IsConnected} check in \texttt{RxPacketProcess}
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[fragile]{B --- Reproduced in a Unit Test}
+\texttt{src/wifipaf/tests/TestWiFiPAFEarlyPacket.cpp} (new, test-only;
+SDK code unchanged). Commissionable Device side:
+\begin{enumerate}\small
+  \item before any handshake: data packet, sn=1, payload \texttt{0xEE}
+  \item real handshake request $\rightarrow$ state \texttt{Connected}
+  \item Commissioner's real sn=0, payload \texttt{0xAA}
+  \item Commissioner's real sn=1, payload \texttt{0xBB}
+\end{enumerate}
+\begin{lstlisting}[style=out]
+[PAF] Reorder the packet: [0, 1]               <- (1) parked, no error
+[PAF] Reorder the packet: [0, 0]               <- (3)
+[PAF] Rx processing from the re-order queue [0]   0xAA delivered
+[PAF] Rx processing from the re-order queue [1]   0xEE delivered
+[PAF] Reorder the packet: [2, 1]               <- (4) real sn=1 dropped
+[  PASSED  ] 1 test(s).
+\end{lstlisting}
+\small The pre-handshake packet is delivered as session data, and the
+Commissioner's real packet with the same sequence number is lost.
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{B --- Why It Is a Candidate Underspecification}
+\begin{itemize}
+  \item No sentence or figure in \S4.20.3 / \S4.19.4 says what a peer
+        must do with a non-handshake packet before the session exists
+  \item The rules that would reject it (\S4.20.3.6 sequence check,
+        \S4.20.3.8 invalid ack) are stated for an established session
+  \item The two SDK transports took different readings:
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+ & \textbf{BTP (\texttt{src/ble})} & \textbf{PAFTP (\texttt{src/wifipaf})} \\
+\midrule
+Early packet & connection closed & closed, dropped, \emph{or kept}, \\
+ & & depending on its sequence number \\
+Survives into session & no & yes (unit test) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item A sentence like ``before the handshake completes, any packet other
+        than the expected handshake packet SHALL cause the session to be
+        closed'' would match the BTP code
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{B --- Security Severity}
+\textbf{What an attacker needs}
+\begin{itemize}\small
+  \item Frames are matched to an endpoint on (publish id, subscribe id,
+        peer MAC) --- \texttt{WiFiPAFLayer.cpp:72-74}
+  \item A window between the endpoint being created (Linux platform: on the
+        subscriber's reply) and the real handshake request
+\end{itemize}
+\textbf{What it gives}
+\begin{itemize}\small
+  \item Shown: pre-planted data enters the session; a real packet is displaced
+  \item Expected: corrupted commissioning messages $\Rightarrow$ setup fails
+        (denial of service)
+  \item Not a bypass of PASE: injected data cannot carry a valid exchange
+        without the setup passcode
+  \item PAFTP has no integrity protection of its own, so injection after the
+        handshake was already possible; this makes it predictable and
+        possible in advance
+\end{itemize}
+\textbf{Assessment:} low severity (DoS only).\\[2pt]
+\small Not yet verified: over-the-air feasibility, end-to-end commissioning
+effect. \texttt{SECURITY.md} routes security reports to CSA.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Summary}
+\begin{center}
+\small
+\begin{tabular}{p{0.6cm}p{2.5cm}p{3.4cm}p{3.2cm}}
+\toprule
+ & \textbf{Spec} & \textbf{SDK} & \textbf{Verdict} \\
+\midrule
+A & covered (start/stop/expire) & flag guards the timer race, BTP and PAFTP &
+not an underspec; modelling artefact \\
+\addlinespace
+B & silent before the session exists & BTP closes; PAFTP keeps the packet
+(unit test) & candidate underspec; low-severity PAFTP issue \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Next}
+\begin{itemize}
+  \item Model fixes: make timer expiry an internal action; separate
+        received vs.\ local events in the catch-all
+  \item Add the Commissionable Device side to the handshake model (Figure 34)
+  \item Check whether any general section of the spec defines timer
+        operations (closes the caveat on A)
+  \item Continue with Findings C and D
+\end{itemize}
+\end{frame}
+
+\end{document}
